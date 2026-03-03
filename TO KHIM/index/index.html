@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+        body{
+            background-color: #FFE3F1;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;  
+            align-items: center;  
+            }
+        body{
+            background: linear-gradient(to left, #FFB3D9, #FFE3F1);
+        }
+        #startText{
+            color: #ff4ea9;
+            font-family: "Pacifico", cursive;
+            text-align: center;
+            border: 10px;
+            animation-name: animate1;
+            animation-duration: 5s;
+            border-radius: 10px;
+            font-size: xx-large;
+        }
+        #startText{
+            font-size: 60px;
+            animation: bounce 1.2s ease-in-out infinite;
+        }
+
+@keyframes bounce{
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+            @keyframes animate1{
+        from{
+            width: 100px
+        }
+        to{
+            width: 1510px
+        }
+    }
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+    }
+
+        .card {
+            background: #ffe7e7;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            animation: pop 0.5s ease;
+}
+@keyframes pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+        .heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatUp 4s linear forwards;
+    pointer-events: none;
+}
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.8);
+        opacity: 0;
+    }
+}
+#startText{
+    position: relative;
+    y: 1000; 
+}
+#click{
+    background-color: white;
+}
+p {
+  text-align: justify;
+}
+.celebrate{
+  text-align: justify;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0 auto;
+}
+    </style>
+</head>
+<body>
+ <h1 id="startText">TO KHIM 💖<br id="Click">Click</h1>
+
+<audio id="bgm" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+<div id="popupCard" class="popup">
+    <div class="card">
+        <img src="KHIM.jpg" width="200">
+        <h2>🎉 Happy Birthday 💖</h2>
+        <p class="celebrate">เย่ ในที่สุดซ้อก็อายุ 18 แล้วนะะ ขอให้ปีนี้เป็นปีที่ดีแล้วก็มีความสุขมาก ๆ นะ 
+        หวังสิ่งไหนก็ขอให้ได้สิ่งนั้น เฮียพร้อมซัพพอร์ตเสมอ ไว้สงกรานต์หรือเทศกาลอื่น ๆ 
+        ไปเที่ยวกันยังพอมีเวลาให้ไปเที่ยวอยุ่เดี๋ยวรอบนี้ขับไปส่งจริง ๆ ละ 40 เที่ยวชดเชย 
+        ที่ให้ซ้อไปส่งนะ รอบนี้นั่งเฉย ๆ พอละอยากไปไหนบอกเลยไปรับไปส่งสบาย ๆ แล้วก็ 
+        เดี๋ยวเฮียก็ไปกทม.ละ อยู่เขียงใหม่ก็อย่าหลุดนะของกินเยอะ ไว้วันรับปริญญาจะลางานมา 
+        ถ่ายรูปด้วยเลย สุดท้ายก็ขอให้โชคดีกับเส้นทางที่เลือกแล้วก็หวังว่าจะชอบของขวัญเฮียนะ 
+        </p>
+        <p>รักซ้อเสมอนะ 💗</p>
+    </div>
+</div>
+
+<script>
+    const bgText = document.getElementById("bgText");
+    const heart = document.createElement("div");
+    const popup = document.getElementById("popupCard");
+    const text = document.getElementById("startText");
+    const audio = document.getElementById("bgm");
+        audio.volume = 0.1;
+        text.addEventListener("click", function () {
+        audio.play();
+        text.innerHTML = "👽 HAPPY BIRTHDAY TO KHIM 👽";
+        popup.style.display = "flex";
+        bgText.style.display = "block";
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createHeart, i * 100);
+    }
+
+        function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    const hearts = ["💖","💗","💘","💝","🐷","👽"];
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (20 + Math.random() * 40) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+setInterval(createHeart, 300);
+});
+</script>
+</body>
+</html>
